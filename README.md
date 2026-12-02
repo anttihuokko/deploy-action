@@ -27,6 +27,7 @@ docker run \
 --name deploy-action-test \
 --rm \
 --cap-add CAP_NET_ADMIN \
+--sysctl net.ipv4.conf.all.src_valid_mark=1 \
 --workdir /__workspace \
 -v .:"/__workspace":ro \
 dev/deploy-action:latest \
@@ -40,6 +41,7 @@ docker run \
 --name deploy-action-test \
 --rm \
 --cap-add CAP_NET_ADMIN \
+--sysctl net.ipv4.conf.all.src_valid_mark=1 \
 --workdir /__workspace \
 -v ../env-home:"/__workspace":ro \
 dev/deploy-action:latest \

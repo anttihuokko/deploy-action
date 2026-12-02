@@ -24,12 +24,13 @@ runs:
   steps:
     - name: Run deploy action
       env:
-        IMAGE_VERSION: "2.5"
+        IMAGE_VERSION: "2.6"
       shell: bash
       run: |
         docker run \
           --rm \
           --cap-add=NET_ADMIN \
+          --sysctl net.ipv4.conf.all.src_valid_mark=1 \
           --workdir /__workspace \
           -v "$GITHUB_WORKSPACE":"/__workspace":ro \
           ghcr.io/anttihuokko/deploy-action:${{ env.IMAGE_VERSION }} \

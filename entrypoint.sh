@@ -97,7 +97,7 @@ load_security_config_properties() {
 }
 
 create_ssh_config() {
-  mkdir -m 600 "$SSH_DIR"
+  mkdir -m 600 -p "$SSH_DIR"
   if [[ "${security_config_properties[SSH_SERVER_PUBLIC_HOST_KEY],,}" == 'scan' ]]; then
     echo '**************************************************************************'
     echo "***** Warning: Scanning host public key and adding it to known_hosts *****"
@@ -179,7 +179,7 @@ cleanup() {
   for file in "${files[@]}"; do
     if [[ -f "$file" ]]; then
       chmod 200 "$file"
-      shred -n 10 -u $file
+      srm "$file"
     fi
   done
   exit "$exit_code"
